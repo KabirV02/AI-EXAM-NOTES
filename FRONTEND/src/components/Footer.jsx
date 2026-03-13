@@ -102,7 +102,7 @@ const Footer = () => {
                         </li>
                         <li
                             className='text-gray-300 hover:text-white transition-colors cursor-pointer'>
-                            suppoer@examnotes.com
+                            supporter@examnotes.com
                         </li>
                     </ul>
                 </div>

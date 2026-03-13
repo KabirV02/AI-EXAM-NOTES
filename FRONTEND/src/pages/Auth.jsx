@@ -90,7 +90,7 @@ const Auth = () => {
                         <p className='mt-6 max-w-xl text-lg 
                         bg-gradient-to-br from-gray-700 via-gray-500/80 to-gray-700
                         bg-clip-text text-transparent'>
-                            You get <span className='font-semibold'>50 Free credits</span>to create 
+                            You get <span className='font-semibold'>50 Free credits </span>to create 
                             exam notes, project notes, charts, graphs and 
                             download cleanPDFs — instantly using AI. 
                         </p>
