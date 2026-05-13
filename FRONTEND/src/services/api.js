@@ -12,12 +12,20 @@ export const getCurrentUser = async(dispatch)=>{
 }
 
 // Generate Notes
-export const generateNotes = async(payload)=>{
+export const generateNotes = async (payload) => {
     try {
-        const result = await API.post('/api/notes/generate-notes',payload);
-        return result.data
+        const result = await API.post(
+            '/api/notes/generate-notes',
+            payload
+        );
+
+        return result.data;
+
     } catch (error) {
-        console.error(error)
+
+        console.error("Generate Notes Error:", error);
+
+        throw error?.response?.data || error;
     }
 }
 

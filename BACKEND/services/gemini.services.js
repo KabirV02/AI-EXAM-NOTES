@@ -1,50 +1,3 @@
-
-// export const generateGeminiResponse = async(prompt) => {    
-//     const GEMINI_URL = process.env.GEMINI_MODEL_URL;
-//     try {
-//         const response = await fetch(`${GEMINI_URL}?key=${process.env.GEMINI_API_KEY}`,{
-//             method : "POST",
-//             headers : {
-//                 "Content-Type" : "application/json"
-//         },
-//         body : JSON.stringify({
-//             contents: [
-//                 {
-//                     parts : [
-//                         {
-//                             text: prompt
-//                         }
-//                     ]
-//                 }
-//             ]
-//         })
-//     })
-    
-//     if(!response.ok){
-//         const err = await response.text()
-//         throw new Error(err)
-//     }
-//     const data = await response.json()
-    
-//     const text = data.candidates?.[0]?.content?.parts?.[0]?.text
-    
-//     if(!text){
-//         throw new Error("No text returned from Gemini")
-//     }
-    
-//     const cleanText = text
-//     .replace(/```json/g,"")
-//     .replace(/```/g,"")
-//     .trim()
-
-//     return JSON.parse(cleanText)
-    
-//     } catch (error) {
-//         console.error("Gemini Error ", error)
-//         throw new Error(error.message)
-//     }
-// }
-
 export const generateGeminiResponse = async (prompt) => {
 
     const GEMINI_URL = process.env.GEMINI_MODEL_URL;
@@ -65,7 +18,9 @@ export const generateGeminiResponse = async (prompt) => {
                     }
                 ],
                 generationConfig: {
-                    temperature: 0.2
+                    temperature: 0.2,
+                    maxOutputTokens: 8192,
+                    responseMimeType: "application/json"
                 }
             })
         });
